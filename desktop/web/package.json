@@ -1,0 +1,16 @@
+{
+  "name": "telegram-monet-desktop-web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild src/monet.js --bundle --minify --format=iife --global-name=MonetEngine --platform=browser --outfile=mcu.bundle.js"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "@material/material-color-utilities": "^0.4.0",
+    "esbuild": "^0.28.2"
+  },
+  "private": true
+}

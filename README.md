@@ -1,3 +1,36 @@
+# Telegram Monet Desktop (Windows `.exe` & macOS `.app`) & Android
+
+Versión de escritorio para **Windows** (`.exe`) y **macOS** (`.app`) de **Telegram Monet** para **generar y modificar temas de Telegram Desktop (`.tdesktop-theme`)** con colores dinámicos Material You (Monet), manteniendo intacta la app original de Android.
+
+## Descarga (GitHub Releases)
+
+Descarga la última versión compilada desde [Releases](https://github.com/SRJW/Telegram-Monet-desktop/releases):
+- **Windows (x64):** `Telegram-Monet-Desktop.exe` o `Telegram-Monet-Desktop-win64.zip`
+- **macOS (Apple Silicon M1–M4):** `Telegram-Monet-Desktop-macOS-arm64.zip`
+- **macOS (Intel):** `Telegram-Monet-Desktop-macOS-amd64.zip`
+
+> **Nota en macOS:** Al ser una app sin firma de Apple Developer, si macOS bloquea la apertura la primera vez, ejecuta en Terminal:
+> ```bash
+> xattr -cr "/ruta/a/Telegram Monet Desktop.app"
+> ```
+
+## Compilar desde código fuente
+```bash
+cd desktop
+./build_releases.sh
+```
+
+### Funciones incluidas para Telegram Desktop
+- **Generación de temas `.tdesktop-theme` (Claro, Oscuro y AMOLED)** con las más de 546 claves oficiales de Telegram Desktop y fondo incluido (`background.png`).
+- **Color de acento del sistema automático** (Windows DWM Registry / macOS `AppleAccentColor`) + **paletas personalizadas** guardadas localmente.
+- **Extractor de paletas desde imagen** (`QuantizerCelebi` + `Score` de Material Color Utilities) y **selector de color HSV/HEX** con los **9 esquemas Material You** (`Tonal Spot`, `Fidelity`, `Vibrant`, `Neutral`, `Expressive`, `Fruit Salad`, `Rainbow`, `Content`, `Monochrome`).
+- **Todos los ajustes clásicos de Telegram Monet**: modo AMOLED, gradiente/acento intenso, degradado en avatares, Monet para apodos, estilo alternativo de mensajes salientes, divisores y selector de fondo de chat (Auto Monet, sin fondo o imagen personalizada / mosaico).
+- **Vista previa interactiva en tiempo real** de Telegram Desktop antes de exportar.
+- **Editor / Modificador de temas existentes**: abre cualquier archivo `.tdesktop-theme` o `.tdesktop-palette`, busca y edita colores por categoría, aplica recoloración Monet por lotes (acentos, completo, AMOLED, apodos), cambia o quita el fondo y guarda o aplica directamente en Telegram Desktop.
+- **Aplicación directa y Live Watch (`loadcolors`)** compatible con Telegram Desktop en Windows y macOS.
+
+---
+
 # Telegram Monet (Android 8 or above)
 
 <p>
