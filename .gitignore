@@ -13,3 +13,5 @@
 local.properties
 /.idea/
 materialcolorlib/build
+desktop/web/node_modules/
+desktop/dist/
