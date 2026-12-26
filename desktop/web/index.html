@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram Monet Desktop</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236650a4'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c.92 0 1.67-.75 1.67-1.67 0-.42-.16-.81-.43-1.1-.26-.29-.42-.68-.42-1.1 0-.92.75-1.67 1.67-1.67h1.96c3.07 0 5.55-2.49 5.55-5.55C22 5.99 17.52 2 12 2z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top App Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-badge" id="brandBadge">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c.92 0 1.67-.75 1.67-1.67 0-.42-.16-.81-.43-1.1-.26-.29-.42-.68-.42-1.1 0-.92.75-1.67 1.67-1.67h1.96c3.07 0 5.55-2.49 5.55-5.55C22 5.99 17.52 2 12 2zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 8 6.5 8 8 8.67 8 9.5 7.33 11 6.5 11zm3-4C8.67 7 8 6.33 8 5.5S8.67 4 9.5 4s1.5.67 1.5 1.5S10.33 7 9.5 7zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 4 14.5 4s1.5.67 1.5 1.5S15.33 7 14.5 7zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 8 17.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="app-title" data-i18n="appTitle">TgMonet Desktop</h1>
+          <p class="app-subtitle" id="tgStatusText"></p>
+        </div>
+      </div>
+
+      <nav class="nav-pills" role="tablist">
+        <button class="nav-pill active" id="tabGeneratorBtn" data-tab="generator">
+          <span data-i18n="tabGenerator">Generador</span>
+        </button>
+        <button class="nav-pill" id="tabEditorBtn" data-tab="editor">
+          <span data-i18n="tabEditor">Modificar tema</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnHelp" title="How to use">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>
+        </button>
+        <button class="chip-btn" id="btnLang">ES</button>
+        <button class="icon-btn" id="btnUiTheme" title="Toggle UI theme">
+          <svg id="uiThemeIcon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+        </button>
+        <button class="icon-btn hidden" id="btnQuit" title="Quit app">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42A6.92 6.92 0 0 1 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.16.98-4.08 2.58-5.41L6.17 5.17A8.932 8.932 0 0 0 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- GENERATOR TAB -->
+    <main id="viewGenerator" class="main-grid">
+      <!-- Left Column: Cards -->
+      <div class="cards-column">
+        <!-- Light & Dark Theme Cards -->
+        <div class="theme-cards-row">
+          <section class="m3-card">
+            <div class="card-header">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
+              </div>
+              <h2 data-i18n="lightTitle">Claro</h2>
+            </div>
+            <p class="card-desc" data-i18n="lightDesc">Crea un tema claro para Telegram Desktop con tonos Monet.</p>
+            <div class="card-actions-wrap">
+              <button class="btn-primary" id="btnApplyLight" data-i18n="btnApplyTg">Aplicar en Telegram</button>
+              <button class="btn-tonal" id="btnSaveLight" data-i18n="btnSaveAs">Guardar .tdesktop-theme</button>
+              <button class="btn-text" id="btnQuickSaveLight" data-i18n="btnQuickSave">Guardar en Descargas</button>
+              <button class="btn-text" id="btnEditLight" data-i18n="btnEditGenerated">Editar</button>
+            </div>
+          </section>
+
+          <section class="m3-card">
+            <div class="card-header">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+              </div>
+              <h2 data-i18n="darkTitle">Oscuro</h2>
+            </div>
+            <p class="card-desc" data-i18n="darkDesc">Crea un tema oscuro para Telegram Desktop. Ideal para la noche.</p>
+            <div class="card-actions-wrap">
+              <button class="btn-primary" id="btnApplyDark" data-i18n="btnApplyTg">Aplicar en Telegram</button>
+              <button class="btn-tonal" id="btnSaveDark" data-i18n="btnSaveAs">Guardar .tdesktop-theme</button>
+              <button class="btn-text" id="btnQuickSaveDark" data-i18n="btnQuickSave">Guardar en Descargas</button>
+              <button class="btn-text" id="btnEditDark" data-i18n="btnEditGenerated">Editar</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Custom Palette Card -->
+        <section class="m3-card">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 22C6.49 22 2 17.51 2 12S6.49 2 12 2s10 4.04 10 9c0 3.31-2.69 6-6 6h-1.77c-.28 0-.5.22-.5.5 0 .12.05.23.13.33.41.47.64 1.06.64 1.67A2.5 2.5 0 0 1 12 22z"/></svg>
+            </div>
+            <h2 data-i18n="paletteCardTitle">Paleta personalizada</h2>
+          </div>
+          <div id="paletteRow" class="palette-row"></div>
+        </section>
+
+        <!-- Settings Card -->
+        <section class="m3-card">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.31-.07.63-.07.94s.02.63.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+            </div>
+            <h2 data-i18n="settingsTitle">Ajustes</h2>
+          </div>
+
+          <div class="settings-list">
+            <label class="setting-row">
+              <span data-i18n="setAmoled">Modo Amoled</span>
+              <input type="checkbox" id="chkAmoled" class="m3-switch" />
+            </label>
+            <label class="setting-row">
+              <span data-i18n="setGradient">Habilitar gradiente y acento intenso</span>
+              <input type="checkbox" id="chkGradient" class="m3-switch" />
+            </label>
+            <label class="setting-row">
+              <span data-i18n="setAvatarGrad">Habilitar degradado para avatares</span>
+              <input type="checkbox" id="chkAvatarGradient" class="m3-switch" />
+            </label>
+            <label class="setting-row">
+              <span data-i18n="setNickColor">Habilitar Monet para apodos</span>
+              <input type="checkbox" id="chkNickColor" class="m3-switch" />
+            </label>
+            <label class="setting-row">
+              <span data-i18n="setAlterOut">Estilo alternativo de mensajes salientes</span>
+              <input type="checkbox" id="chkAlterOut" class="m3-switch" />
+            </label>
+            <label class="setting-row">
+              <span data-i18n="setDivider">Habilitar divisores</span>
+              <input type="checkbox" id="chkDivider" class="m3-switch" />
+            </label>
+          </div>
+
+          <!-- Wallpaper options -->
+          <div class="wallpaper-box">
+            <div class="wallpaper-header">
+              <span class="field-label" data-i18n="wallpaperLabel">Fondo de chat</span>
+              <div class="segmented-small" id="wallpaperModeGroup">
+                <button class="seg-btn active" data-wmode="auto" data-i18n="wallAuto">Auto Monet</button>
+                <button class="seg-btn" data-wmode="none" data-i18n="wallNone">Sin fondo</button>
+                <button class="seg-btn" data-wmode="custom" data-i18n="wallCustom">Imagen</button>
+              </div>
+            </div>
+            <div id="customWallControls" class="custom-wall-row hidden">
+              <input type="file" id="inputGenWallpaper" accept="image/png,image/jpeg,image/webp" class="hidden" />
+              <button class="btn-tonal small" id="btnChooseGenWall" data-i18n="chooseImage">Elegir imagen</button>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="chkGenWallTiled" />
+                <span data-i18n="wallTiled">Mosaico (tiled)</span>
+              </label>
+              <span id="genWallName" class="muted-small"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- About Card -->
+        <section class="m3-card">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            </div>
+            <h2>TgMonet Desktop</h2>
+          </div>
+          <p class="card-desc" data-i18n="aboutDesc">Generador y editor de temas Material You (Monet) para Telegram Desktop (.tdesktop-theme).</p>
+          <div class="card-actions-wrap">
+            <button class="btn-tonal" id="btnOpenDownloads" data-i18n="btnOpenFolder">Abrir carpeta Descargas/TgMonet</button>
+            <button class="btn-text" id="btnTgChannel" data-i18n="btnTgChannel">Canal de Telegram</button>
+            <button class="btn-text" id="btnGithub">GitHub</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Live Telegram Desktop Preview -->
+      <aside class="preview-column">
+        <section class="m3-card preview-card sticky-preview">
+          <div class="preview-topbar">
+            <div>
+              <h3 data-i18n="previewTitle">Vista previa en Telegram Desktop</h3>
+              <span class="muted-small" data-i18n="previewSub">Actualización en tiempo real</span>
+            </div>
+            <div class="segmented-small">
+              <button class="seg-btn" id="btnPrevLight" data-i18n="lightTitle">Claro</button>
+              <button class="seg-btn active" id="btnPrevDark" data-i18n="darkTitle">Oscuro</button>
+            </div>
+          </div>
+
+          <div class="tg-mockup" id="tgMockup">
+            <!-- Fake Windows Title Bar -->
+            <div class="tg-titlebar" id="pvTitleBar">
+              <span class="tg-title-text">Telegram Desktop</span>
+              <div class="tg-win-btns"><span>—</span><span>□</span><span>✕</span></div>
+            </div>
+            <div class="tg-body">
+              <!-- Sidebar Folders -->
+              <div class="tg-sidebar" id="pvSideBar">
+                <div class="tg-sb-item active" id="pvSbActive">
+                  <span class="tg-sb-icon">💬</span>
+                  <span class="tg-sb-badge" id="pvSbBadge">4</span>
+                </div>
+                <div class="tg-sb-item">
+                  <span class="tg-sb-icon">👤</span>
+                </div>
+                <div class="tg-sb-item">
+                  <span class="tg-sb-icon">📢</span>
+                </div>
+              </div>
+              <!-- Chat List -->
+              <div class="tg-dialogs" id="pvDialogs">
+                <div class="tg-search-wrap">
+                  <div class="tg-search" id="pvSearch" data-i18n="pvSearch">Buscar</div>
+                </div>
+                <div class="tg-dialog active" id="pvDialogActive">
+                  <div class="tg-avatar" id="pvAv1">TM</div>
+                  <div class="tg-dialog-info">
+                    <div class="tg-dialog-top">
+                      <span class="tg-dialog-name">Telegram Monet</span>
+                      <span class="tg-dialog-time">12:45</span>
+                    </div>
+                    <div class="tg-dialog-bottom">
+                      <span class="tg-dialog-msg" data-i18n="pvChat1Msg">Tema Monet aplicado ✨</span>
+                      <span class="tg-unread-active" id="pvUnreadActive">2</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="tg-dialog" id="pvDialog2">
+                  <div class="tg-avatar" id="pvAv2">AG</div>
+                  <div class="tg-dialog-info">
+                    <div class="tg-dialog-top">
+                      <span class="tg-dialog-name" id="pvDialog2Name">Design Group</span>
+                      <span class="tg-dialog-time" id="pvDialog2Time">11:20</span>
+                    </div>
+                    <div class="tg-dialog-bottom">
+                      <span class="tg-dialog-msg" id="pvDialog2Msg"><span id="pvDialog2Svc">Alex:</span> Material You!</span>
+                      <span class="tg-unread" id="pvUnread2">9</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="tg-dialog" id="pvDialog3">
+                  <div class="tg-avatar" id="pvAv3">NT</div>
+                  <div class="tg-dialog-info">
+                    <div class="tg-dialog-top">
+                      <span class="tg-dialog-name" id="pvDialog3Name">Notas</span>
+                      <span class="tg-dialog-time" id="pvDialog3Time">Ayer</span>
+                    </div>
+                    <div class="tg-dialog-bottom">
+                      <span class="tg-dialog-msg" id="pvDialog3Msg">colors.tdesktop-theme</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Chat History -->
+              <div class="tg-chat" id="pvChatArea">
+                <div class="tg-chat-header" id="pvTopBar">
+                  <div>
+                    <div class="tg-chat-title" id="pvChatTitle">Telegram Monet</div>
+                    <div class="tg-chat-status" id="pvChatStatus" data-i18n="pvOnline">en línea</div>
+                  </div>
+                  <div class="tg-chat-actions" id="pvHeaderIcons">🔍 ⋮</div>
+                </div>
+
+                <div class="tg-messages" id="pvWallpaper">
+                  <div class="tg-service-pill" id="pvServicePill" data-i18n="pvToday">Hoy</div>
+
+                  <div class="tg-bubble-in" id="pvMsgIn">
+                    <div class="tg-peer-name" id="pvPeer1">Alex</div>
+                    <div class="tg-reply-box" id="pvReplyIn">
+                      <span class="tg-reply-bar" id="pvReplyInBar"></span>
+                      <div>
+                        <div class="tg-reply-author" id="pvReplyInAuthor">Sofia</div>
+                        <div class="tg-reply-text" data-i18n="pvReplySample">¿Probaste la nueva paleta?</div>
+                      </div>
+                    </div>
+                    <div class="tg-msg-text" id="pvMsgInText">
+                      <span data-i18n="pvInText">Mira los colores en</span> <span class="tg-link" id="pvLinkIn">t.me/tgmonet</span>
+                    </div>
+                    <div class="tg-msg-meta" id="pvMsgInDate">12:41</div>
+                  </div>
+
+                  <div class="tg-bubble-in" id="pvMsgIn2">
+                    <div class="tg-peer-name" id="pvPeer2">Sofia</div>
+                    <div class="tg-msg-text" id="pvMsgInText2" data-i18n="pvInText2">¡Los apodos y avatares cambian en vivo!</div>
+                    <div class="tg-msg-meta" id="pvMsgInDate2">12:43</div>
+                  </div>
+
+                  <div class="tg-bubble-out" id="pvMsgOut">
+                    <div class="tg-msg-text" id="pvMsgOutText">
+                      <span data-i18n="pvOutText">¡Funciona perfecto en Telegram Desktop!</span> <span class="tg-link" id="pvLinkOut">#Monet</span>
+                    </div>
+                    <div class="tg-msg-meta" id="pvMsgOutDate">12:45 <span id="pvOutChecks">✓✓</span></div>
+                  </div>
+                </div>
+
+                <div class="tg-compose" id="pvCompose">
+                  <span id="pvAttachIcon">📎</span>
+                  <span class="tg-compose-placeholder" id="pvComposePlaceholder" data-i18n="pvWriteMsg">Escribe un mensaje...</span>
+                  <span id="pvSendIcon">➤</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="live-watch-bar">
+            <div>
+              <strong data-i18n="liveWatchTitle">Live Watch (loadcolors)</strong>
+              <p class="muted-small" id="liveWatchPathText"></p>
+            </div>
+            <div class="live-watch-btns">
+              <button class="btn-tonal small" id="btnLiveUpdateLight" data-i18n="liveLight">Actualizar Claro</button>
+              <button class="btn-tonal small" id="btnLiveUpdateDark" data-i18n="liveDark">Actualizar Oscuro</button>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- EDITOR / MODIFIER TAB -->
+    <main id="viewEditor" class="editor-layout hidden">
+      <section class="m3-card editor-toolbar-card">
+        <div class="editor-top-row">
+          <div>
+            <h2 id="editorFileName" data-i18n="editorNoFile">Editor de Temas .tdesktop-theme</h2>
+            <p class="muted-small" id="editorKeyCount" data-i18n="editorSubtitle">Abre un tema existente o carga uno generado para modificar sus colores y fondo.</p>
+          </div>
+          <div class="editor-io-btns">
+            <input type="file" id="inputOpenThemeFile" accept=".tdesktop-theme,.tdesktop-palette,.txt" class="hidden" />
+            <button class="btn-primary" id="btnOpenThemeFile" data-i18n="btnOpenTheme">Abrir .tdesktop-theme</button>
+            <button class="btn-tonal" id="btnLoadGenLight" data-i18n="btnLoadMonetLight">Cargar Monet Claro</button>
+            <button class="btn-tonal" id="btnLoadGenDark" data-i18n="btnLoadMonetDark">Cargar Monet Oscuro</button>
+          </div>
+        </div>
+
+        <div id="editorControls" class="editor-controls hidden">
+          <div class="monet-batch-bar">
+            <span class="field-label" data-i18n="batchTools">Herramientas Monet:</span>
+            <button class="chip-btn" id="btnBatchAccents" data-i18n="batchAccents">Aplicar acentos Monet</button>
+            <button class="chip-btn" id="btnBatchFull" data-i18n="batchFull">Reemplazar con Monet completo</button>
+            <button class="chip-btn" id="btnBatchAmoled" data-i18n="batchAmoled">Convertir a AMOLED (#000)</button>
+            <button class="chip-btn" id="btnBatchNicks" data-i18n="batchNicks">Apodos Monet</button>
+          </div>
+
+          <div class="editor-wall-bar">
+            <span class="field-label" data-i18n="wallpaperLabel">Fondo de chat:</span>
+            <input type="file" id="inputEditorWall" accept="image/png,image/jpeg,image/webp" class="hidden" />
+            <span id="editorWallStatus" class="muted-small"></span>
+            <button class="btn-tonal small" id="btnEditorPickWall" data-i18n="wallReplace">Cambiar fondo</button>
+            <label class="checkbox-inline">
+              <input type="checkbox" id="chkEditorWallTiled" />
+              <span data-i18n="wallTiled">Mosaico</span>
+            </label>
+            <button class="btn-text small" id="btnEditorRemoveWall" data-i18n="wallRemove">Quitar fondo</button>
+          </div>
+
+          <div class="editor-filter-bar">
+            <input type="search" id="editorSearchInput" class="m3-input" data-i18n-placeholder="editorSearchPlaceholder" placeholder="Buscar clave o color (ej. msgOutBg, #ffffff)..." />
+            <div class="editor-export-btns">
+              <button class="btn-primary" id="btnEditorApplyTg" data-i18n="btnApplyTg">Aplicar en Telegram</button>
+              <button class="btn-tonal" id="btnEditorSaveAs" data-i18n="btnSaveModified">Guardar modificado</button>
+            </div>
+          </div>
+
+          <div id="editorCategories" class="category-pills"></div>
+        </div>
+      </section>
+
+      <div id="editorWorkspace" class="editor-workspace hidden">
+        <section class="m3-card editor-list-card">
+          <div id="editorColorList" class="editor-color-list"></div>
+        </section>
+        <aside class="editor-preview-col">
+          <section class="m3-card preview-card sticky-preview">
+            <h3 data-i18n="editorPreviewTitle">Vista previa del tema editado</h3>
+            <div id="editorMockupHost"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- PALETTE PREVIEW MODAL -->
+  <div id="modalPreviewPalette" class="modal-backdrop hidden">
+    <div class="m3-dialog">
+      <div class="dialog-header-row">
+        <div class="palette-circle-host" id="previewModalCircle"></div>
+        <div>
+          <h3 id="previewModalName"></h3>
+          <span id="previewModalScheme" class="muted-small"></span>
+        </div>
+      </div>
+      <div id="previewModalStrips" class="tonal-strips"></div>
+      <div class="dialog-actions">
+        <button class="btn-text danger hidden" id="btnPreviewDelete" data-i18n="delete">Eliminar</button>
+        <button class="btn-tonal hidden" id="btnPreviewEdit" data-i18n="edit">Editar</button>
+        <div class="spacer"></div>
+        <button class="btn-text" id="btnPreviewClose" data-i18n="cancel">Cancelar</button>
+        <button class="btn-primary" id="btnPreviewApply" data-i18n="apply">Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW / EDIT PALETTE MODAL -->
+  <div id="modalNewPalette" class="modal-backdrop hidden">
+    <div class="m3-dialog large">
+      <div class="modal-title-row">
+        <h3 id="newPaletteModalTitle" data-i18n="newPaletteTitle">Nueva paleta</h3>
+        <button class="icon-btn" id="btnCloseNewPalette">✕</button>
+      </div>
+
+      <div class="new-palette-body">
+        <div class="source-actions-row">
+          <input type="file" id="inputPaletteImage" accept="image/*" class="hidden" />
+          <button class="btn-tonal" id="btnPickPaletteImage" data-i18n="chooseImage">Elegir imagen</button>
+          <button class="btn-tonal" id="btnToggleColorPicker" data-i18n="chooseColor">Elegir color</button>
+          <button class="btn-text hidden" id="btnResetSource" data-i18n="change">Cambiar</button>
+        </div>
+
+        <div id="imageExtractBox" class="image-extract-box hidden">
+          <img id="paletteSourcePreview" class="source-thumb" alt="" />
+          <div>
+            <div class="field-label" data-i18n="extractedColors">Colores extraídos</div>
+            <div id="extractedColorsRow" class="extracted-row"></div>
+          </div>
+        </div>
+
+        <div id="hsvPickerBox" class="hsv-picker-box hidden">
+          <div class="hsv-picker-left">
+            <canvas id="svCanvas" width="220" height="170"></canvas>
+            <input type="range" id="hueSlider" min="0" max="360" value="265" class="hue-slider" />
+          </div>
+          <div class="hsv-picker-right">
+            <div id="pickedColorSwatch" class="picked-swatch"></div>
+            <label class="field-label">HEX (#RRGGBB)</label>
+            <input type="text" id="hexColorInput" class="m3-input" maxlength="7" value="#6650A4" />
+          </div>
+        </div>
+
+        <div id="newPaletteDetails" class="hidden">
+          <div class="field-label" data-i18n="tonalPalette">Paleta tonal</div>
+          <div id="newPaletteStrips" class="tonal-strips"></div>
+
+          <div class="field-label" style="margin-top: 12px;" data-i18n="colorScheme">Esquema de color</div>
+          <div id="schemeSelectorGrid" class="scheme-grid"></div>
+
+          <div class="field-label" style="margin-top: 12px;" data-i18n="paletteName">Nombre de la paleta</div>
+          <input type="text" id="paletteNameInput" class="m3-input" maxlength="16" data-i18n-placeholder="paletteNameHint" placeholder="Ej. Mi Tema" />
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <div class="spacer"></div>
+        <button class="btn-text" id="btnCancelNewPalette" data-i18n="cancel">Cancelar</button>
+        <button class="btn-primary" id="btnSavePalette" disabled data-i18n="savePalette">Guardar paleta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HELP MODAL -->
+  <div id="modalHelp" class="modal-backdrop hidden">
+    <div class="m3-dialog">
+      <div class="modal-title-row">
+        <h3 data-i18n="helpTitle">Cómo usar en Telegram Desktop</h3>
+        <button class="icon-btn" id="btnCloseHelp">✕</button>
+      </div>
+      <div class="help-content" id="helpContent"></div>
+      <div class="dialog-actions">
+        <div class="spacer"></div>
+        <button class="btn-primary" id="btnOkHelp">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="mcu.bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

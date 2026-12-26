@@ -13,3 +13,9 @@
 local.properties
 /.idea/
 materialcolorlib/build
+desktop/web/node_modules/
+desktop/dist/
+ios/build/
+ios/Payload/
+ios/*.xcodeproj/
+ios/*.ipa
