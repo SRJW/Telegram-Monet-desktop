@@ -1,10 +1,11 @@
-# Telegram Monet Desktop (Windows `.exe` & macOS `.app`) & Android
+# Telegram Monet (Windows `.exe`, macOS `.app`, iOS `.ipa`) & Android
 
-Versión de escritorio para **Windows** (`.exe`) y **macOS** (`.app`) de **Telegram Monet** para **generar y modificar temas de Telegram Desktop (`.tdesktop-theme`)** con colores dinámicos Material You (Monet), manteniendo intacta la app original de Android.
+Versión multiplataforma para **Windows** (`.exe`), **macOS** (`.app`) e **iOS** (`.ipa`) de **Telegram Monet** para **generar y modificar temas de Telegram** (`.tdesktop-theme` y `.tgios-theme`) con los colores dinámicos **Monet de Android 12**, manteniendo intacta la app original de Android.
 
 ## Descarga (GitHub Releases)
 
 Descarga la última versión compilada desde [Releases](https://github.com/SRJW/Telegram-Monet-desktop/releases):
+- **iOS (`.ipa` sin firma):** `Telegram-Monet-iOS.ipa` (instalar con AltStore, SideStore, Sideloadly, TrollStore o ESign)
 - **Windows (x64):** `Telegram-Monet-Desktop.exe` o `Telegram-Monet-Desktop-win64.zip`
 - **macOS (Apple Silicon M1–M4):** `Telegram-Monet-Desktop-macOS-arm64.zip`
 - **macOS (Intel):** `Telegram-Monet-Desktop-macOS-amd64.zip`

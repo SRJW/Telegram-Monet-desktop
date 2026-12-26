@@ -63,7 +63,8 @@ jobs:
           printf '%s\n' \
             '## Descargas / Downloads' \
             '' \
-            '- **Windows (x64):** `Telegram-Monet-Desktop.exe` (ejecutable directo) o `Telegram-Monet-Desktop-win64.zip`' \
+            '- **iOS (`.ipa` sin firma):** `Telegram-Monet-iOS.ipa` (AltStore / SideStore / Sideloadly / TrollStore)' \
+            '- **Windows (x64):** `Telegram-Monet-Desktop.exe` o `Telegram-Monet-Desktop-win64.zip`' \
             '- **macOS Apple Silicon (M1-M4):** `Telegram-Monet-Desktop-macOS-arm64.zip`' \
             '- **macOS Intel:** `Telegram-Monet-Desktop-macOS-amd64.zip`' \
             '' \
@@ -74,10 +75,10 @@ jobs:
             '```' \
             '' \
             '### Novedades' \
+            '- App iOS nativa (`.ipa`) con colores Monet de Android 12 y exportación/edición `.tgios-theme` para Telegram iOS.' \
             '- Generador de temas `.tdesktop-theme` (Claro, Oscuro y AMOLED) con las +546 claves oficiales de Telegram Desktop.' \
             '- Motor Material You (Monet) con extracción de paleta desde imagen, selector HSV/HEX y los 9 esquemas.' \
-            '- Editor / Modificador de temas existentes (colores individuales, recoloración Monet por lotes y fondo de chat).' \
-            '- Vista previa interactiva en vivo de Telegram Desktop.' > /tmp/release_notes.md
+            '- Editor / Modificador de temas existentes y vista previa interactiva en vivo.' > /tmp/release_notes.md
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" --clobber \
               desktop/dist/Telegram-Monet-Desktop.exe \
@@ -86,8 +87,13 @@ jobs:
               desktop/dist/Telegram-Monet-Desktop-macOS-amd64.zip
           else
             gh release create "$TAG" \
-              --title "Telegram Monet Desktop $TAG (Windows & macOS)" \
+              --title "Telegram Monet $TAG (iOS, Windows & macOS)" \
               --notes-file /tmp/release_notes.md \
+              desktop/dist/Telegram-Monet-Desktop.exe \
+              desktop/dist/Telegram-Monet-Desktop-win64.zip \
+              desktop/dist/Telegram-Monet-Desktop-macOS-arm64.zip \
+              desktop/dist/Telegram-Monet-Desktop-macOS-amd64.zip || \
+            gh release upload "$TAG" --clobber \
               desktop/dist/Telegram-Monet-Desktop.exe \
               desktop/dist/Telegram-Monet-Desktop-win64.zip \
               desktop/dist/Telegram-Monet-Desktop-macOS-arm64.zip \
